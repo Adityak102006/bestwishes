@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>for gauri, a birthday folio</title>
+  <meta name="description" content="A birthday folio for Gauri: a portrait, a letter, and four songs by Shiv." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="for gauri, a birthday folio" />
+  <meta property="og:description" content="An autumn portrait drawn for you, a letter kept honest, and four songs pressed to Side A." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23F3ECE0'/%3E%3Cpath d='M8 2L9.2 6.8L14 8L9.2 9.2L8 14L6.8 9.2L2 8L6.8 6.8L8 2Z' fill='%23703923'/%3E%3C/svg%3E" />
+
+  <!-- Optional online archival serif fonts (gracefully falls back to classic system serifs offline) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=IBM+Plex+Mono:wght@300;400;500&family=IM+Fell+DW+Pica:ital@0;1&family=La+Belle+Aurore&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="./styles.css?v=3" />
+</head>
+<body>
+
+  <!-- Tactile cotton-rag paper noise filter -->
+  <svg class="paper-grain" aria-hidden="true">
+    <filter id="ragNoise">
+      <feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="4" stitchTiles="stitch" />
+      <feColorMatrix type="saturate" values="0" />
+    </filter>
+    <rect width="100%" height="100%" filter="url(#ragNoise)" />
+  </svg>
+
+  <!-- Pressed autumn leaf canvas for closing wish ritual -->
+  <canvas id="leafCanvas" aria-hidden="true"></canvas>
+
+  <!-- =================================================================
+       RUNNING FOLIO HEADER
+       ================================================================= -->
+  <header class="folio-bar" id="top">
+    <div class="container">
+      <div class="folio-bar__inner">
+        <span class="mono folio-bar__meta">no. 01 &middot; <span id="liveHeaderDate">dec 7, 2026</span> &middot; <span class="live-clock" id="liveHeaderClock">12:00:00 am</span></span>
+        <span class="folio-bar__mark" aria-hidden="true">
+          <svg width="11" height="11" viewBox="0 0 16 16" fill="none">
+            <path d="M8 1L9.3 6.7L15 8L9.3 9.3L8 15L6.7 9.3L1 8L6.7 6.7L8 1Z" stroke="currentColor" stroke-width="0.9"/>
+          </svg>
+          for gauri
+        </span>
+        <nav class="folio-bar__nav" aria-label="Folio sections">
+          <a href="#letter">letter</a>
+          <a href="#study">study</a>
+          <a href="#vinyl">side a</a>
+          <a href="#wish">wish</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- =================================================================
+         MOVEMENT I: THE FOLIO COVER
+         ================================================================= -->
+    <section class="cover" aria-labelledby="hero-heading">
+      <div class="container">
+        <div class="cover__grid">
+
+          <div class="cover__text">
+            <!-- Hand-etched slender willow sprig -->
+            <svg class="cover__sprig" viewBox="0 0 180 44" fill="none" aria-hidden="true">
+              <path d="M4 33C42 22 92 15 174 11" stroke="currentColor" stroke-width="0.95" stroke-linecap="round"/>
+              <path d="M28 26C21 17 20 10 25 5C30 11 31 19 28 26Z" stroke="currentColor" stroke-width="0.8"/>
+              <path d="M48 23C43 31 45 38 51 41C54 34 53 27 48 23Z" stroke="currentColor" stroke-width="0.8"/>
+              <path d="M72 19C65 10 66 4 72 1C76 7 76 14 72 19Z" stroke="currentColor" stroke-width="0.8"/>
+              <path d="M96 16C92 24 95 31 101 34C104 28 102 20 96 16Z" stroke="currentColor" stroke-width="0.8"/>
+              <path d="M122 14C116 6 118 2 124 1C127 6 126 11 122 14Z" stroke="currentColor" stroke-width="0.8"/>
+              <path d="M144 13C141 20 144 26 149 28C152 22 150 16 144 13Z" stroke="currentColor" stroke-width="0.8"/>
+              <path d="M162 11C166 7 171 6 176 7C172 10 167 12 162 11Z" stroke="currentColor" stroke-width="0.75"/>
+            </svg>
+
+            <span class="mono cover__eyebrow">a birthday folio &middot; 2026</span>
+            <p class="cover__kicker">happy birthday,</p>
+            <h1 class="cover__title" id="hero-heading">gauri<span class="dot">.</span></h1>
+
+            <div class="cover__rule" aria-hidden="true"></div>
+
+            <p class="cover__lead">
+              An <em>autumn portrait</em> drawn for you, a letter kept honest, and four songs pressed to Side&nbsp;A.
+            </p>
+
+            <div class="cover__actions">
+              <button type="button" class="btn-ink" id="heroOpenLetter">
+                unseal the letter
+                <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M8 2.5V13.5M8 13.5L3.5 9M8 13.5L12.5 9" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+              <a href="#study" class="link-editorial">examine the artwork &rarr;</a>
+            </div>
+
+            <p class="mono cover__byline">
+              <span>illustrated &amp; written by shiv</span>
+              <span class="sep">/</span>
+              <span>edition 1 of 1</span>
+            </p>
+          </div>
+
+          <!-- Full uncropped painting in heirloom double mat -->
+          <figure class="cover__plate-wrap">
+            <div class="plate-frame" id="coverPlate" role="button" tabindex="0" aria-label="View portrait in fullscreen lightbox">
+              <span class="crop-mark crop-mark--tl" aria-hidden="true"></span>
+              <span class="crop-mark crop-mark--tr" aria-hidden="true"></span>
+              <span class="crop-mark crop-mark--bl" aria-hidden="true"></span>
+              <span class="crop-mark crop-mark--br" aria-hidden="true"></span>
+
+              <div class="plate-mat">
+                <div class="plate-bevel">
+                  <div class="plate-img-box">
+                    <img
+                      id="coverImg"
+                      src="./assets/portrait.jpg"
+                      alt="Digital birthday portrait drawn by Shiv for Gauri: a curly dark-haired warrior woman beneath dappled autumn foliage holding a silver blade engraved with 'Happy Birthday Gauri!'"
+                    />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <figcaption class="plate-caption">
+              <span class="mono plate-caption__id">plate i</span>
+              <span class="plate-caption__desc">engraved steel &amp; autumn canopy &middot; click to enlarge</span>
+            </figcaption>
+          </figure>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         MOVEMENT II: THE LETTER (Interactive Wax-Sealed Envelope)
+         ================================================================= -->
+    <section class="letter-section" id="letter" aria-labelledby="letter-heading">
+      <div class="container">
+
+        <div class="letter-header reveal">
+          <div class="section-ornament" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 28 28" fill="none">
+              <path d="M14 3V25" stroke="currentColor" stroke-width="0.9" stroke-linecap="round"/>
+              <path d="M9.5 9.5H18.5" stroke="currentColor" stroke-width="0.9" stroke-linecap="round"/>
+              <circle cx="14" cy="4" r="1.4" stroke="currentColor" stroke-width="0.85"/>
+              <path d="M14 15C10 15.5 7 18.5 6 22C9.8 21.5 12.8 18.8 14 15Z" stroke="currentColor" stroke-width="0.75"/>
+              <path d="M14 15C18 15.5 21 18.5 22 22C18.2 21.5 15.2 18.8 14 15Z" stroke="currentColor" stroke-width="0.75"/>
+            </svg>
+          </div>
+          <span class="mono">i &middot; the letter</span>
+          <h2 class="section-title" id="letter-heading">read when it&rsquo;s quiet.</h2>
+          <p class="section-sub">A birthday note from Shiv, sealed inside.</p>
+        </div>
+
+        <div class="letter-stage reveal">
+
+          <!-- Sealed Envelope State -->
+          <div class="envelope-wrap" id="envelopeWrap">
+            <div class="envelope" id="envelopeBtn" role="button" tabindex="0" aria-label="Break wax seal and open Shiv's birthday letter">
+              <!-- Mitered paper creases -->
+              <svg class="envelope__folds" viewBox="0 0 540 346" preserveAspectRatio="none" aria-hidden="true">
+                <polygon points="0,0 0,346 270,185" fill="rgba(220,204,178,0.22)" />
+                <polygon points="540,0 540,346 270,185" fill="rgba(210,194,166,0.28)" />
+                <polygon points="0,346 540,346 270,174" fill="rgba(248,241,228,0.68)" />
+                <line x1="0" y1="346" x2="270" y2="174" stroke="rgba(34,25,20,0.12)" stroke-width="1"/>
+                <line x1="540" y1="346" x2="270" y2="174" stroke="rgba(34,25,20,0.12)" stroke-width="1"/>
+              </svg>
+
+              <!-- Top triangular flap -->
+              <svg class="envelope__flap-shadow" viewBox="0 0 540 346" preserveAspectRatio="none" aria-hidden="true">
+                <defs>
+                  <linearGradient id="flapGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#FDF9F1"/>
+                    <stop offset="100%" stop-color="#EEE3CF"/>
+                  </linearGradient>
+                  <filter id="flapDrop" x="-10%" y="-10%" width="120%" height="130%">
+                    <feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#22160E" flood-opacity="0.14"/>
+                  </filter>
+                </defs>
+                <polygon points="0,0 540,0 270,188" fill="url(#flapGrad)" filter="url(#flapDrop)" stroke="rgba(34,25,20,0.13)" stroke-width="1"/>
+              </svg>
+
+              <div class="envelope__stamp" aria-hidden="true">
+                <span id="liveStampMonthDay">dec vii</span>
+                <span id="liveStampYear">2026</span>
+              </div>
+
+              <!-- Hand-sculpted rust wax seal stamped with 'S' -->
+              <svg class="wax-seal" viewBox="0 0 96 96" aria-hidden="true">
+                <defs>
+                  <radialGradient id="waxBody" cx="38%" cy="32%" r="68%">
+                    <stop offset="0%" stop-color="#9A4E33"/>
+                    <stop offset="48%" stop-color="#70341E"/>
+                    <stop offset="100%" stop-color="#481D0F"/>
+                  </radialGradient>
+                  <radialGradient id="waxInner" cx="56%" cy="58%" r="60%">
+                    <stop offset="0%" stop-color="#7B3B24"/>
+                    <stop offset="100%" stop-color="#532213"/>
+                  </radialGradient>
+                </defs>
+                <path d="M49 5C58 4 65 8 72 12C79 16 86 22 89 31C92 40 93 49 89 58C85 67 82 76 74 82C66 88 57 92 47 91C37 90 27 89 19 82C11 75 7 66 6 56C5 46 4 36 9 27C14 18 22 11 31 8C38 6 43 6 49 5Z" fill="url(#waxBody)"/>
+                <circle cx="48" cy="48" r="30" fill="none" stroke="rgba(255,222,198,0.22)" stroke-width="2.2"/>
+                <circle cx="48" cy="48" r="27" fill="url(#waxInner)" stroke="rgba(38,12,5,0.45)" stroke-width="1.5"/>
+                <text x="48" y="59" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="34" fill="rgba(246,226,204,0.78)" style="text-shadow: 0 1px 2px rgba(0,0,0,0.45);">S</text>
+              </svg>
+
+              <div class="envelope__to">
+                <span class="envelope__to-label">delivered by hand to</span>
+                <span class="envelope__to-name">Gauri</span>
+              </div>
+            </div>
+
+            <p class="mono envelope__hint">click the seal to unfold</p>
+          </div>
+
+          <!-- Opened Stationery Sheet State -->
+          <div class="stationery" id="stationerySheet" aria-live="polite">
+            <article class="sheet">
+              <!-- Faint pressed botanical leaf watermark -->
+              <svg class="sheet__watermark" viewBox="0 0 160 120" fill="none" aria-hidden="true">
+                <path d="M8 112C38 82 84 48 148 14" stroke="currentColor" stroke-width="1.2"/>
+                <path d="M36 86C24 68 25 49 36 36C48 51 48 70 36 86Z" stroke="currentColor" stroke-width="0.9"/>
+                <path d="M62 66C81 74 100 71 114 58C97 51 78 54 62 66Z" stroke="currentColor" stroke-width="0.9"/>
+                <path d="M86 50C76 34 78 19 88 8C98 21 97 37 86 50Z" stroke="currentColor" stroke-width="0.9"/>
+                <path d="M112 34C126 39 140 36 150 26C137 21 124 24 112 34Z" stroke="currentColor" stroke-width="0.85"/>
+              </svg>
+
+              <header class="sheet__top">
+                <span class="mono" id="liveLetterDate" style="font-variant-numeric: tabular-nums;">december 7, 2026</span>
+                <span class="mono">folio no. 01 &middot; for gauri</span>
+              </header>
+
+              <p class="sheet__salutation">Happy Birthday Gauri,</p>
+
+              <div class="sheet__body">
+                <p class="dropcap">Yeah I&rsquo;ve told you this a lot but since it&rsquo;s your birthday, here you go.</p>
+                <p>Since I met you I&rsquo;ve changed a lot, you&rsquo;ve helped me grow, be better at what I do, love art even more, you&rsquo;ve actually changed my life upside down, I&rsquo;m really really grateful to have you as my friend.</p>
+                <p>Many many returns of the day, may you have a wonderful year and you get all the things you deserve. Thank you for entering my life, and <span class="emph-caps">HAPPY BIRTHDAY</span> once again.</p>
+              </div>
+
+              <footer class="sheet__closing">
+                <div class="sheet__sig-wrap">
+                  <span class="sheet__sig-note">always grateful,</span>
+                  <span class="sheet__signature">Shiv</span>
+                </div>
+                <svg class="sheet__mini-seal" viewBox="0 0 96 96" aria-hidden="true">
+                  <path d="M49 5C58 4 65 8 72 12C79 16 86 22 89 31C92 40 93 49 89 58C85 67 82 76 74 82C66 88 57 92 47 91C37 90 27 89 19 82C11 75 7 66 6 56C5 46 4 36 9 27C14 18 22 11 31 8C38 6 43 6 49 5Z" fill="#70341E"/>
+                  <circle cx="48" cy="48" r="27" fill="#5D2816" stroke="rgba(246,226,204,0.28)" stroke-width="1.6"/>
+                  <text x="48" y="59" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="33" fill="rgba(246,226,204,0.8)">S</text>
+                </svg>
+              </footer>
+            </article>
+
+            <div class="stationery__controls">
+              <button type="button" class="btn-whisper" id="refoldBtn">refold into envelope</button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         MOVEMENT III: PLATE I: THE STUDIO STUDY (Deep Espresso Darkroom)
+         ================================================================= -->
+    <section class="study-section" id="study" aria-labelledby="study-heading">
+      <div class="container">
+
+        <div class="study-head reveal">
+          <div>
+            <span class="mono">ii &middot; plate i &middot; the studio study</span>
+            <h2 class="section-title" id="study-heading">every brushstroke, up close.</h2>
+          </div>
+          <p class="study-head__note">
+            Because you notice the light, the linework, and the tiny details tucked inside a drawing. Step through the portrait or glide the loupe across the full canvas.
+          </p>
+        </div>
+
+        <div class="study-grid">
+
+          <!-- Left: Interactive Canvas with Pan/Zoom + Brass Magnifying Loupe -->
+          <div class="study-viewer reveal">
+            <div class="study-stage">
+              <div class="study-viewport loupe-ready" id="studyViewport">
+                <img
+                  id="studyImg"
+                  src="./assets/portrait.jpg"
+                  alt="Interactive close-up study of Gauri's birthday portrait"
+                />
+                <div class="loupe" id="studyLoupe" aria-hidden="true"></div>
+              </div>
+            </div>
+
+            <div class="study-toolbar">
+              <span class="mono study-toolbar__status" id="studyStatus">01 / 05 &middot; full plate</span>
+              <div class="study-toolbar__btns">
+                <button type="button" class="study-tool-btn" id="loupeToggle" aria-pressed="true">loupe: on</button>
+                <button type="button" class="study-tool-btn" id="studyFullscreen">fullscreen &#8599;</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Curated Detail Crops List -->
+          <div class="study-notes reveal">
+            <ul class="study-list" role="tablist" aria-label="Portrait detail views">
+              <li class="study-item">
+                <button type="button" class="study-btn" role="tab" aria-selected="true" data-crop="full">
+                  <span class="study-btn__num">01</span>
+                  <span class="study-btn__title">Full Plate</span>
+                  <span class="study-btn__mag">1.0&times;</span>
+                  <span class="study-btn__desc">The complete composition framed inside an arch of autumn leaves, backlit in warm gold. Hover the frame to inspect freely with the loupe.</span>
+                </button>
+              </li>
+              <li class="study-item">
+                <button type="button" class="study-btn" role="tab" aria-selected="false" data-crop="blade">
+                  <span class="study-btn__num">02</span>
+                  <span class="study-btn__title">The Blade Inscription</span>
+                  <span class="study-btn__mag">2.8&times;</span>
+                  <span class="study-btn__desc">Look closely along the flat of the silver sword: &ldquo;Happy Birthday Gauri!&rdquo; is engraved right below the etched crossguard.</span>
+                </button>
+              </li>
+              <li class="study-item">
+                <button type="button" class="study-btn" role="tab" aria-selected="false" data-crop="gaze">
+                  <span class="study-btn__num">03</span>
+                  <span class="study-btn__title">The Gaze</span>
+                  <span class="study-btn__mag">2.4&times;</span>
+                  <span class="study-btn__desc">Cool, luminous sage-grey eyes catching light behind the dark curls and steel guard.</span>
+                </button>
+              </li>
+              <li class="study-item">
+                <button type="button" class="study-btn" role="tab" aria-selected="false" data-crop="sleeve">
+                  <span class="study-btn__num">04</span>
+                  <span class="study-btn__title">Dappled Canopy &amp; Sleeve</span>
+                  <span class="study-btn__mag">2.2&times;</span>
+                  <span class="study-btn__desc">Soft amber leaf shadows drifting across the pale linen sleeve and moss-dark tunic.</span>
+                </button>
+              </li>
+              <li class="study-item">
+                <button type="button" class="study-btn" role="tab" aria-selected="false" data-crop="mark">
+                  <span class="study-btn__num">05</span>
+                  <span class="study-btn__title">Artist&rsquo;s Mark</span>
+                  <span class="study-btn__mag">3.4&times;</span>
+                  <span class="study-btn__desc">Signed in the lower-left russet foliage corner.</span>
+                </button>
+              </li>
+            </ul>
+
+            <aside class="study-aside">
+              <p>&ldquo;Drawn by hand in warm autumn light, one piece of art for the friend who made me love art even more.&rdquo;</p>
+              <span class="mono">digital illustration &middot; 905 &times; 1280 px &middot; 2026</span>
+            </aside>
+          </div>
+
+        </div>
+
+        <!-- Extracted Artist's Pigment Swatches -->
+        <div class="pigments reveal">
+          <div class="pigments__head">
+            <span class="mono">pigments sampled from the portrait</span>
+            <span class="pigments__hint">click any swatch to copy its hex</span>
+          </div>
+          <div class="pigments__grid">
+            <button type="button" class="swatch" style="--swatch-hex:#703923" data-hex="#703923">
+              <span class="swatch__color"></span>
+              <span class="swatch__name">Burnt Canopy</span>
+              <span class="swatch__hex">#703923</span>
+            </button>
+            <button type="button" class="swatch" style="--swatch-hex:#A28B65" data-hex="#A28B65">
+              <span class="swatch__color"></span>
+              <span class="swatch__name">Sunlit Ochre</span>
+              <span class="swatch__hex">#A28B65</span>
+            </button>
+            <button type="button" class="swatch" style="--swatch-hex:#D7CAAC" data-hex="#D7CAAC">
+              <span class="swatch__color"></span>
+              <span class="swatch__name">Etched Steel</span>
+              <span class="swatch__hex">#D7CAAC</span>
+            </button>
+            <button type="button" class="swatch" style="--swatch-hex:#82765E" data-hex="#82765E">
+              <span class="swatch__color"></span>
+              <span class="swatch__name">Dappled Linen</span>
+              <span class="swatch__hex">#82765E</span>
+            </button>
+            <button type="button" class="swatch" style="--swatch-hex:#737768" data-hex="#737768">
+              <span class="swatch__color"></span>
+              <span class="swatch__name">Willow Iris</span>
+              <span class="swatch__hex">#737768</span>
+            </button>
+            <button type="button" class="swatch" style="--swatch-hex:#3A372B" data-hex="#3A372B">
+              <span class="swatch__color"></span>
+              <span class="swatch__name">Forest Tunic</span>
+              <span class="swatch__hex">#3A372B</span>
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =================================================================
+         MOVEMENT IV: SIDE A: FOUR SONGS PRESSED FOR GAURI (Vinyl Player)
+         ================================================================= -->
+    <section class="vinyl-section" id="vinyl" aria-labelledby="vinyl-heading">
+      <div class="container">
+
+        <div class="vinyl-head reveal">
+          <span class="mono">iii &middot; side a &middot; 33&#8531; rpm</span>
+          <h2 class="section-title" id="vinyl-heading">four songs kept for you.</h2>
+          <p class="section-sub">A custom birthday pressing of your Taylor Swift favorites. Drop the needle or pick any track to listen.</p>
+        </div>
+
+        <div class="vinyl-grid">
+
+          <!-- Left: Tactile Turntable -->
+          <div class="turntable-wrap reveal">
+            <div class="turntable" id="turntable">
+              <span class="plinth-stamp">gauri &middot; pressing no. 01</span>
+              <span class="plinth-rpm">
+                <i class="plinth-led" aria-hidden="true"></i>
+                33&#8531; rpm
+              </span>
+
+              <!-- Hidden YouTube audio engine tucked behind the opaque vinyl platter -->
+              <div class="yt-under-platter" id="ytHost" aria-hidden="true">
+                <div id="ytPlayerMount"></div>
+              </div>
+
+              <div class="platter" id="vinylPlatter" role="button" tabindex="0" aria-label="Toggle vinyl playback">
+                <div class="disc-stage">
+                  <div class="disc-spin" id="discSpin">
+                    <div class="disc-label" id="discLabel" style="--label-bg:#C8B692; --label-ink:#221914;">
+                      <span class="disc-label__top" id="labelMeta">side a &middot; 2020</span>
+                      <span class="disc-label__title" id="labelTitle">willow</span>
+                      <span class="disc-spindle" aria-hidden="true"></span>
+                    </div>
+                  </div>
+                  <div class="disc-sheen" aria-hidden="true"></div>
+                </div>
+              </div>
+
+              <!-- Delicate brass tonearm -->
+              <svg class="tonearm-svg" viewBox="0 0 110 280" fill="none" aria-hidden="true">
+                <!-- Gimbal base -->
+                <circle cx="64" cy="44" r="24" fill="#1D1611" stroke="#8C744F" stroke-width="1.4"/>
+                <circle cx="64" cy="44" r="15" fill="#2A2018" stroke="#C5AD82" stroke-width="1"/>
+                <!-- Moving arm assembly -->
+                <g class="tonearm-arm">
+                  <!-- Counterweight -->
+                  <rect x="57" y="10" width="14" height="19" rx="2" fill="#8C744F" stroke="#D5BF96" stroke-width="0.8"/>
+                  <!-- Pivot shaft -->
+                  <circle cx="64" cy="44" r="6" fill="#C9B289"/>
+                  <!-- Angled brass arm tube -->
+                  <path d="M64 44L64 176L44 228" stroke="url(#brassTube)" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+                  <!-- Headshell & cartridge -->
+                  <g transform="translate(44 228) rotate(22)">
+                    <rect x="-5.5" y="-2" width="11" height="24" rx="1.5" fill="#2A211B" stroke="#C9B289" stroke-width="1.2"/>
+                    <line x1="6" y1="6" x2="11" y2="10" stroke="#C9B289" stroke-width="1.2" stroke-linecap="round"/>
+                  </g>
+                </g>
+                <defs>
+                  <linearGradient id="brassTube" x1="44" y1="44" x2="68" y2="228" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#DFC9A1"/>
+                    <stop offset="50%" stop-color="#A68B5E"/>
+                    <stop offset="100%" stop-color="#E2CEAA"/>
+                  </linearGradient>
+                </defs>
+              </svg>
+            </div>
+
+            <!-- Native HTML5 audio element for studio preview and local MP3/M4A files -->
+            <audio id="nativeAudio" preload="none" playsinline></audio>
+            <input type="file" id="audioFileInput" accept="audio/*" style="display:none;" />
+
+            <!-- Analog transport bar -->
+            <div class="transport">
+              <div class="transport__scrub-wrap">
+                <div class="transport__progress" id="progressBar" role="slider" tabindex="0" aria-label="Seek track position" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                  <div class="transport__track-line">
+                    <div class="transport__fill" id="progressFill">
+                      <span class="transport__thumb" aria-hidden="true"></span>
+                    </div>
+                  </div>
+                </div>
+                <div class="transport__times">
+                  <span id="timeElapsed">0:00</span>
+                  <span id="timeTotal">3:34</span>
+                </div>
+              </div>
+              <div class="transport__row">
+                <div class="transport__controls">
+                  <button type="button" class="transport__step" id="prevTrack" aria-label="Previous track">&#8592;</button>
+                  <button type="button" class="transport__play" id="playToggle" aria-label="Play song">
+                    <svg id="playIcon" width="11" height="12" viewBox="0 0 11 12" fill="currentColor" aria-hidden="true">
+                      <polygon points="1,0.5 10.5,6 1,11.5"/>
+                    </svg>
+                    <svg id="pauseIcon" width="11" height="12" viewBox="0 0 11 12" fill="currentColor" style="display:none;" aria-hidden="true">
+                      <rect x="1.2" y="1" width="3" height="10"/><rect x="6.8" y="1" width="3" height="10"/>
+                    </svg>
+                    <span id="playText">drop needle</span>
+                  </button>
+                  <button type="button" class="transport__step" id="nextTrack" aria-label="Next track">&#8594;</button>
+                </div>
+                <div class="transport__right">
+                  <button type="button" class="transport__crackle" id="muteToggle" aria-pressed="false">sound: on</button>
+                  <button type="button" class="transport__crackle" id="loadFileBtn" title="Attach a local MP3 or M4A file for the selected track">+ mp3</button>
+                </div>
+              </div>
+
+              <p class="transport__status" id="transportStatus">
+                press drop needle or tap the record to play willow.
+              </p>
+            </div>
+          </div>
+
+          <!-- Right: Letterpress LP Back-Cover Tracklist -->
+          <div class="tracklist-wrap reveal">
+            <div class="tracklist__cols mono">
+              <span>track / liner note</span>
+              <span>length</span>
+            </div>
+
+            <ul class="tracklist" id="tracklist">
+              <li class="track is-active" data-index="0" tabindex="0" role="button" aria-label="Play willow">
+                <span class="track__num">01</span>
+                <div class="track__title-row">
+                  <span class="track__name">willow</span>
+                  <span class="track__eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="track__badge">local audio</span>
+                </div>
+                <span class="track__time">3:34</span>
+                <span class="track__meta">evermore &middot; 2020 &middot; track 01</span>
+                <div class="track__footer">
+                  <span class="track__note">a quiet golden thread through autumn woods.</span>
+                  <span class="track__links">
+                    <a href="https://open.spotify.com/track/0lx2cLdOt3piJbcaXIV74f" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">Spotify &#8599;</a>
+                    <a href="https://music.youtube.com/watch?v=qxrMpCMdYwk&amp;si=z3MwbVONQ_SFLHKX&amp;drli=1" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">YT Music &#8599;</a>
+                  </span>
+                </div>
+              </li>
+
+              <li class="track" data-index="1" tabindex="0" role="button" aria-label="Play Cleveland!">
+                <span class="track__num">02</span>
+                <div class="track__title-row">
+                  <span class="track__name">Cleveland!</span>
+                  <span class="track__eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="track__badge">local audio</span>
+                </div>
+                <span class="track__time">3:26</span>
+                <span class="track__meta">The Life of a Showgirl: The Encore &middot; 2026 &middot; track 14</span>
+                <div class="track__footer">
+                  <span class="track__note">bright piano, loud laughter, unbothered joy.</span>
+                  <span class="track__links">
+                    <a href="https://open.spotify.com/track/7uxkx8HPBYkJKcimOyggUM" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">Spotify &#8599;</a>
+                    <a href="https://music.youtube.com/watch?v=G-C9t4MLrbA&amp;si=-DBlU98cxkvlUf2d&amp;drli=1" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">YT Music &#8599;</a>
+                  </span>
+                </div>
+              </li>
+
+              <li class="track" data-index="2" tabindex="0" role="button" aria-label="Play King of My Heart">
+                <span class="track__num">03</span>
+                <div class="track__title-row">
+                  <span class="track__name">King of My Heart</span>
+                  <span class="track__eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="track__badge">local audio</span>
+                </div>
+                <span class="track__time">3:34</span>
+                <span class="track__meta">reputation &middot; 2017 &middot; track 10</span>
+                <div class="track__footer">
+                  <span class="track__note">midnight warmth hidden inside deep velvet notes.</span>
+                  <span class="track__links">
+                    <a href="https://open.spotify.com/track/7HuBDWi18s4aJM8UFnNheH" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">Spotify &#8599;</a>
+                    <a href="https://music.youtube.com/watch?v=5U7bF68xcRg&amp;si=nSP6o1JLdPW4knVi&amp;drli=1" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">YT Music &#8599;</a>
+                  </span>
+                </div>
+              </li>
+
+              <li class="track" data-index="3" tabindex="0" role="button" aria-label="Play All Too Well (10 Minute Version)">
+                <span class="track__num">04</span>
+                <div class="track__title-row">
+                  <span class="track__name">All Too Well (10 Minute Version)</span>
+                  <span class="track__eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="track__badge">local audio</span>
+                </div>
+                <span class="track__time">10:13</span>
+                <span class="track__meta">Red (Taylor&rsquo;s Version) &middot; 2021 &middot; track 30</span>
+                <div class="track__footer">
+                  <span class="track__note">slow october leaves remembered down to every frame.</span>
+                  <span class="track__links">
+                    <a href="https://open.spotify.com/track/5enxwA8aAbwZbf5qCHORXi" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">Spotify &#8599;</a>
+                    <a href="https://music.youtube.com/watch?v=7SqC7_f_-0M&amp;si=yVmPGJ7AmoNl7iQD&amp;drli=1" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">YT Music &#8599;</a>
+                  </span>
+                </div>
+              </li>
+            </ul>
+
+            <div class="tracklist__total mono">
+              <span>4 tracks &middot; taylor swift</span>
+              <span>total runtime &middot; 20:47</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         MOVEMENT V: QUIET WISH RITUAL (Hand-Etched Taper Candle)
+         ================================================================= -->
+    <section class="wish-section" id="wish" aria-labelledby="wish-heading">
+      <div class="container">
+        <div class="wish-inner reveal">
+          <span class="mono">iv &middot; a quiet wish</span>
+
+          <div class="candle-stage" id="candleStage" role="button" tabindex="0" aria-label="Blow out the birthday candle">
+            <div class="candle-halo" aria-hidden="true"></div>
+
+            <svg class="candle-svg" viewBox="0 0 160 240" aria-hidden="true">
+              <defs>
+                <linearGradient id="waxTaper" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#D9CBB2"/>
+                  <stop offset="35%" stop-color="#F6EEDD"/>
+                  <stop offset="78%" stop-color="#E5D7BF"/>
+                  <stop offset="100%" stop-color="#B9A68B"/>
+                </linearGradient>
+                <linearGradient id="brassDish" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#6E5634"/>
+                  <stop offset="30%" stop-color="#C9AE7D"/>
+                  <stop offset="60%" stop-color="#8B6F46"/>
+                  <stop offset="85%" stop-color="#B89B6B"/>
+                  <stop offset="100%" stop-color="#533F24"/>
+                </linearGradient>
+                <radialGradient id="flameOuter" cx="50%" cy="72%" r="55%">
+                  <stop offset="0%" stop-color="#FFF7D6"/>
+                  <stop offset="45%" stop-color="#EAB04A"/>
+                  <stop offset="85%" stop-color="#B85322"/>
+                  <stop offset="100%" stop-color="rgba(184,83,34,0)"/>
+                </radialGradient>
+              </defs>
+
+              <!-- Curling smoke wisps (appear after blowing out) -->
+              <path class="smoke-path" d="M80 86C74 72 88 62 79 47C72 35 86 24 77 10" stroke-width="1.8"/>
+              <path class="smoke-path smoke-path--2" d="M81 85C88 73 75 61 84 46C90 36 79 25 85 14" stroke-width="1.1"/>
+
+              <!-- Flame -->
+              <g class="flame-group">
+                <path d="M80 34C89 51 94 64 91 75C89 82 85 86 80 86C75 86 71 82 69 75C66 64 71 51 80 34Z" fill="url(#flameOuter)"/>
+                <path d="M80 54C84 64 85 72 83 78C82 81 81 83 80 83C79 83 78 81 77 78C75 72 76 64 80 54Z" fill="#FFFDF2" opacity="0.92"/>
+              </g>
+
+              <!-- Wick -->
+              <path d="M80 82C80 86 79.5 91 80 96" stroke="#2B211B" stroke-width="1.7" stroke-linecap="round"/>
+
+              <!-- Beeswax taper body + delicate drip -->
+              <path d="M70 97C73 95 87 95 90 97L92 198H68L70 97Z" fill="url(#waxTaper)" stroke="#493B31" stroke-width="0.9"/>
+              <path d="M72 98C72 108 75 113 75 123C75 126 78 126 78 122C78 113 76 105 78 97" fill="#F2E8D5" stroke="#6E5D4E" stroke-width="0.65"/>
+              <path d="M86 98C86 104 88 109 87 115" stroke="#6E5D4E" stroke-width="0.6" stroke-linecap="round"/>
+              <!-- Fine cross-hatch engraving shadow lines -->
+              <line x1="87" y1="126" x2="90" y2="126" stroke="#6E5D4E" stroke-width="0.5" opacity="0.55"/>
+              <line x1="86.5" y1="132" x2="90.5" y2="132" stroke="#6E5D4E" stroke-width="0.5" opacity="0.55"/>
+              <line x1="87" y1="138" x2="90.5" y2="138" stroke="#6E5D4E" stroke-width="0.5" opacity="0.55"/>
+              <line x1="87.5" y1="176" x2="91" y2="176" stroke="#6E5D4E" stroke-width="0.5" opacity="0.55"/>
+              <line x1="87" y1="182" x2="91" y2="182" stroke="#6E5D4E" stroke-width="0.5" opacity="0.55"/>
+
+              <!-- Antique brass chamberstick holder -->
+              <ellipse cx="80" cy="222" rx="58" ry="8.5" fill="rgba(34,25,20,0.12)"/>
+              <!-- Handle ring on right -->
+              <path d="M118 212C132 211 138 201 134 193C130 186 121 189 120 198C119 204 123 209 129 209" fill="none" stroke="#6E5634" stroke-width="2.6" stroke-linecap="round"/>
+              <path d="M118 212C132 211 138 201 134 193C130 186 121 189 120 198" fill="none" stroke="#C9AE7D" stroke-width="0.9" stroke-linecap="round"/>
+              <!-- Cup -->
+              <path d="M62 196H98L94 209H66L62 196Z" fill="url(#brassDish)" stroke="#3D2E1B" stroke-width="0.9"/>
+              <ellipse cx="80" cy="196" rx="18" ry="3.2" fill="#B89B6B" stroke="#3D2E1B" stroke-width="0.85"/>
+              <!-- Saucer dish -->
+              <path d="M32 209C34 218 52 222 80 222C108 222 126 218 128 209Z" fill="url(#brassDish)" stroke="#3D2E1B" stroke-width="0.9"/>
+              <ellipse cx="80" cy="209" rx="48" ry="5.5" fill="#A98C5E" stroke="#3D2E1B" stroke-width="0.85"/>
+              <ellipse cx="80" cy="209" rx="33" ry="3.2" fill="none" stroke="#533F24" stroke-width="0.55" opacity="0.6"/>
+            </svg>
+          </div>
+
+          <h2 class="wish-title" id="wish-heading">
+            <span id="wishMain">close your eyes, and make a wish.</span>
+            <span class="sub" id="wishSub">for the year waiting ahead of you.</span>
+          </h2>
+
+          <div class="wish-action">
+            <button type="button" class="btn-ink" id="wishBtn">blow out the candle</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =================================================================
+       COLOPHON FOOTER
+       ================================================================= -->
+  <footer class="colophon">
+    <div class="container">
+      <div class="colophon__inner">
+        <!-- Crossed miniature dagger & willow emblem echoing Shiv's painting -->
+        <svg class="colophon__emblem" width="44" height="36" viewBox="0 0 44 36" fill="none" aria-hidden="true">
+          <path d="M8 29L34 7" stroke="currentColor" stroke-width="1" stroke-linecap="round"/>
+          <path d="M26 7L34 15" stroke="currentColor" stroke-width="0.95" stroke-linecap="round"/>
+          <circle cx="35.5" cy="5.8" r="1.6" stroke="currentColor" stroke-width="0.85"/>
+          <path d="M9 9C17 16 26 22 36 28" stroke="#676E5D" stroke-width="0.9" stroke-linecap="round"/>
+          <path d="M15 14C12 19 13 23 17 25C19 21 18 17 15 14Z" stroke="#676E5D" stroke-width="0.75"/>
+          <path d="M27 22C30 17 33 16 37 17C35 21 31 23 27 22Z" stroke="#676E5D" stroke-width="0.75"/>
+        </svg>
+
+        <div class="colophon__row">
+          <div class="colophon__left mono">
+            <em>happy birthday once again, gauri.</em>
+            <span id="liveFooterDate" style="font-variant-numeric: tabular-nums;">december 7, 2026</span> &middot; illustrated &amp; written by shiv
+          </div>
+
+          <a
+            id="downloadPortrait"
+            href="./assets/portrait.jpg"
+            download="Happy-Birthday-Gauri-Portrait-by-Shiv.jpg"
+            class="colophon__download"
+          >
+            <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M8 2V11M8 11L4.2 7.2M8 11L11.8 7.2M2.5 13.5H13.5" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            save full portrait (.jpg)
+          </a>
+
+          <div class="colophon__right">
+            <a href="#top" class="colophon__top">back to the cover &uarr;</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =================================================================
+       FULLSCREEN ARTWORK LIGHTBOX
+       ================================================================= -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Full portrait view">
+    <button type="button" class="lightbox__close" id="lightboxClose">close [esc]</button>
+    <div class="lightbox__frame">
+      <img
+        id="lightboxImg"
+        src="./assets/portrait.jpg"
+        alt="Full resolution digital portrait drawn by Shiv for Gauri"
+      />
+    </div>
+    <p class="lightbox__caption">Plate I &middot; &ldquo;Happy Birthday Gauri!&rdquo; &middot; Digital illustration by Shiv, 2026</p>
+  </div>
+
+  <script src="./script.js?v=3" defer></script>
+</body>
+</html>
